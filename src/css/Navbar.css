@@ -1,0 +1,247 @@
+/* --- BASE NAVIGATION --- */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 2000;
+  padding: 35px 0;
+  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  mix-blend-difference: difference; /* Signature OTP vibe */
+}
+
+/* Scrolled State */
+.nav-scrolled {
+  padding: 18px 0;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  mix-blend-difference: normal; /* Better legibility on scroll */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+/* --- LOGO --- */
+.nav-logo {
+  font-weight: 900;
+  letter-spacing: 0.4em;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--otp-white);
+  text-transform: uppercase;
+}
+
+.logo-suffix {
+  color: var(--otp-accent);
+  font-weight: 300;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+/* --- CONTROLS GROUP --- */
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 50px);
+}
+
+/* --- PC LINKS (DESKTOP) --- */
+.desktop-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.desktop-links .nav-item {
+  font-family: var(--font-mono); /* Ensure you have a mono font defined */
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  color: var(--otp-white);
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+/* Technical Data-Point Hover */
+.desktop-links .nav-item::before {
+  content: '●';
+  position: absolute;
+  left: -14px;
+  font-size: 5px;
+  color: var(--otp-accent);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.desktop-links .nav-item:hover {
+  opacity: 0.6;
+}
+
+.desktop-links .nav-item:hover::before {
+  opacity: 1;
+  left: -10px;
+}
+
+/* --- CART BUTTON --- */
+.archive-btn {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.4s ease;
+}
+
+.archive-btn span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--otp-white);
+}
+
+.archive-count {
+  color: var(--otp-accent) !important;
+  font-family: var(--font-mono);
+}
+
+.archive-btn:hover {
+  background: var(--otp-white);
+  border-color: var(--otp-white);
+}
+
+.archive-btn:hover span {
+  color: var(--otp-black);
+}
+
+/* --- HAMBURGER TRIGGER --- */
+.ham-trigger {
+  display: none; /* Hidden on PC */
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 28px;
+  height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2100;
+  padding: 0;
+}
+
+.ham-line {
+  width: 100%;
+  height: 1.5px;
+  background: white;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ham-trigger.active .ham-line:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.ham-trigger.active .ham-line:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* --- MOBILE MENU OVERLAY --- */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--otp-black);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(30px, 10vw, 80px);
+  transform: translateX(101%); /* Start off-screen */
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-overlay.open {
+  transform: translateX(0);
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-links a {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--otp-white);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transition: all 0.3s ease;
+}
+
+.menu-links a:hover {
+  padding-left: 15px;
+  color: var(--otp-accent);
+}
+
+/* --- BREAKPOINTS --- */
+
+/* The 1000px Transition */
+@media (max-width: 1000px) {
+  .desktop-links {
+    display: none;
+  }
+
+  .ham-trigger {
+    display: flex;
+  }
+  
+  .nav {
+    padding: 25px 0;
+  }
+}
+
+/* Small Screens (360px - 480px) */
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0 20px;
+  }
+
+  .logo-suffix {
+    display: none; /* Protect logo from overlap */
+  }
+
+  .archive-btn {
+    padding: 8px 12px;
+  }
+
+  .archive-btn span:not(.archive-count) {
+    display: none; /* Hide word "CART" only show [0] */
+  }
+
+  .menu-links a {
+    font-size: 1.8rem;
+  }
+}
+
+/* Specific fix for 360px wide devices */
+@media (max-width: 360px) {
+  .nav-logo {
+    letter-spacing: 0.2em;
+    font-size: 11px;
+  }
+  
+  .nav-controls {
+    gap: 12px;
+  }
+}

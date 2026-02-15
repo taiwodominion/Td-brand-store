@@ -1,0 +1,139 @@
+.portal {
+  padding: 100px 0;
+  background: var(--otp-black);
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 300px;
+  gap: 20px;
+}
+
+.portal-card {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+}
+
+/* Masonry effect for Desktop */
+.portal-card.large {
+  grid-row: span 2;
+}
+
+.portal-img-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.portal-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.portal-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  z-index: 2;
+}
+
+.portal-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.portal-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--otp-accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.portal-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.portal-btn {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--otp-white);
+  padding-bottom: 5px;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.portal-card:hover .portal-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portal-card:hover img {
+  transform: scale(1.08);
+}
+
+/* RESPONSIVENESS */
+
+/* Tablet (Around 768px) */
+@media (max-width: 900px) {
+  .portal-grid {
+    grid-auto-rows: 400px;
+  }
+}
+
+/* Mobile (Down to 360px) */
+@media (max-width: 600px) {
+  .portal {
+    padding: 60px 0;
+  }
+
+  .portal-grid {
+    grid-template-columns: 1fr; /* Single column stack */
+    grid-auto-rows: 450px; /* Taller images for impact */
+    gap: 15px;
+  }
+
+  .portal-card.large {
+    grid-row: span 1; /* Reset masonry on mobile */
+  }
+
+  .portal-content {
+    padding: 10px;
+  }
+
+  .portal-btn {
+    opacity: 1; /* Always visible on touch screens */
+    transform: translateY(0);
+  }
+
+  .portal-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Ultra Small (360px and below) */
+@media (max-width: 380px) {
+  .portal-grid {
+    grid-auto-rows: 380px; /* Slightly shorter for smaller screens */
+  }
+  
+  .portal-card {
+    padding: 20px;
+  }
+}
